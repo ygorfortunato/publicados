@@ -1,6 +1,6 @@
-# Casa Clara
+# Meu Dinheiro Organizado
 
-Controle financeiro responsivo publicado pelo GitHub Pages. O acesso usa e-mail e senha por meio do Supabase Auth do projeto Fogueira. Os dados do Casa Clara ficam em tabela própria com segurança por usuário (RLS); contas diferentes não compartilham dados.
+Controle financeiro responsivo publicado pelo GitHub Pages. O acesso usa e-mail e senha por meio do Supabase Auth do projeto Fogueira. Os dados do Meu Dinheiro Organizado ficam em tabela própria com segurança por usuário (RLS); contas diferentes não compartilham dados.
 
 São suportados contas, entradas, saídas, transferências, categorias livres, status pendente/efetivado e projeção até o fim do mês. Receitas e despesas mensais incluem lançamentos pendentes e efetivados. Valores são armazenados em centavos.
 
