@@ -4,6 +4,7 @@ Projetos públicos, publicados no GitHub Pages.
 
 | Projeto | Endereço |
 | --- | --- |
+| [`orcamento-domestico/`](orcamento-domestico/) | https://ygorfortunato.github.io/publicados/orcamento-domestico/ |
 | [`netrunner-os/`](netrunner-os/) | https://ygorfortunato.github.io/publicados/netrunner-os/ |
 | [`legado-tcg/`](legado-tcg/) | https://ygorfortunato.github.io/publicados/legado-tcg/ |
 | [`reino-em-evolucao/`](reino-em-evolucao/) | https://ygorfortunato.github.io/publicados/reino-em-evolucao/ |

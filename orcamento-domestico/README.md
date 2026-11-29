@@ -1,9 +1,9 @@
 # Casa Clara
 
-Protótipo inicial de orçamento doméstico, sem instalação. Abra `index.html` no navegador ou sirva a pasta com um servidor HTTP estático.
+Controle financeiro responsivo publicado pelo GitHub Pages. O acesso usa e-mail e senha por meio do Supabase Auth do projeto Fogueira. Os dados do Casa Clara ficam em tabela própria com segurança por usuário (RLS); contas diferentes não compartilham dados.
 
-Os dados são armazenados somente no `localStorage` do navegador. Limpar os dados do navegador os apaga; eles não são sincronizados nem protegidos por login. Não use informações financeiras sensíveis.
+São suportados contas, entradas, saídas, transferências, categorias livres, status pendente/efetivado e projeção até o fim do mês. Receitas e despesas mensais incluem lançamentos pendentes e efetivados. Valores são armazenados em centavos.
 
-Disponível: contas com saldo inicial, receitas, despesas, transferências, categorias livres, status pendente/efetivado, saldo atual e projeção até o fim do mês. Receitas e despesas mensais incluem lançamentos pendentes e efetivados pela data informada. Valores são armazenados em centavos.
+Compartilhamento de contas ou lançamentos, divisão de despesas, reembolsos, edição e limites por categoria ainda não foram implementados. Não são oferecidos como disponíveis na interface. Dados criados no protótipo local não são importados automaticamente.
 
-Ainda não implementados: autenticação, privacidade real, compartilhamento, divisão de despesas e reembolsos, edição, limites por categoria e sincronização. Essas funções precisam de um serviço seguro com autenticação e controle de acesso; GitHub Pages por si só não fornece isso. Não utilizar o protótipo para controle financeiro real compartilhado.
+A sincronização usa uma versão por usuário: se outro dispositivo tiver alterado os dados, a gravação não substitui a versão mais recente. O usuário deve atualizar a página e refazer a alteração nesse caso.
