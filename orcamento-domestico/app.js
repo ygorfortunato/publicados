@@ -27,9 +27,9 @@ $('#transactions').onclick=e=>{let toggle=e.target.dataset.toggle,del=e.target.d
 const SUPABASE_URL='https://jqrjjpxutdqxsdyzuwxf.supabase.co';
 const SUPABASE_KEY='sb_publishable_mWb9HQB0h9het0qQvrNBIg_eR-VzCMm';
 async function openSession(session){
-  user=session?.user||null; $('#appLayout').hidden=true; $('#authScreen').hidden=!user;
+  user=session?.user||null; $('#appLayout').hidden=true; $('#authScreen').hidden=false;
   if(!user){state={accounts:[],transactions:[]};version=null;return}
-  $('#authScreen').hidden=false; $('#authMessage').textContent='Carregando seus dados…';
+  $('#authMessage').textContent='Carregando seus dados…';
   const {data,error}=await client.from('casa_clara_data').select('data,version').eq('user_id',user.id).maybeSingle();
   if(error){$('#authMessage').textContent='Não foi possível carregar seus dados. Atualize a página para tentar novamente.'; return}
   state=data?.data||{accounts:[],transactions:[]};version=data?.version??null;render();$('#syncStatus').textContent='Dados salvos na sua conta.';$('#authScreen').hidden=true;$('#appLayout').hidden=false;
