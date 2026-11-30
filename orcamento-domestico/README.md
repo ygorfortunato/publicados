@@ -4,6 +4,6 @@ Controle financeiro responsivo publicado pelo GitHub Pages. O acesso usa e-mail 
 
 São suportados contas, entradas, saídas, transferências, categorias livres, status pendente/efetivado e projeção até o fim do mês. Receitas e despesas mensais incluem lançamentos pendentes e efetivados. Valores são armazenados em centavos.
 
-Compartilhamento de contas ou lançamentos, divisão de despesas, reembolsos, edição e limites por categoria ainda não foram implementados. Não são oferecidos como disponíveis na interface. Dados criados no protótipo local não são importados automaticamente.
+Compartilhamento de contas ou lançamentos, divisão de despesas, reembolsos e limites por categoria ainda não foram implementados. Não são oferecidos como disponíveis na interface. Dados criados no protótipo local não são importados automaticamente.
 
 A sincronização usa uma versão por usuário: se outro dispositivo tiver alterado os dados, a gravação não substitui a versão mais recente. O usuário deve atualizar a página e refazer a alteração nesse caso.

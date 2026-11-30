@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const elements = {};
 function element(selector) {
-  return elements[selector] ??= {hidden: false, value: 'all', textContent: '', innerHTML: '', inert: false, open: false, showModal() { this.open = true; }, close() { this.open = false; if (this.onclose) this.onclose(); }, addEventListener(type, handler) { if (type === 'close') this.onclose = handler; }};
+  return elements[selector] ??= {hidden: false, value: 'all', textContent: '', innerHTML: '', inert: false, open: false, reset() {}, showModal() { this.open = true; }, close() { this.open = false; if (this.onclose) this.onclose(); }, addEventListener(type, handler) { if (type === 'close') this.onclose = handler; }};
 }
 const client = {
   auth: { getSession: async () => ({data: {session: null}}), onAuthStateChange() {} },
@@ -27,6 +27,18 @@ vm.runInContext(fs.readFileSync('orcamento-domestico/app.js', 'utf8'), context);
   assert.equal(element('#accountDialog').open, true, 'Cadastro de conta pode ser aberto do lançamento');
   element('#accountDialog').close();
   assert.equal(element('#txDialog').open, true, 'Ao fechar o cadastro retorna ao lançamento');
+  element('#txDialog').close();
+  vm.runInContext("state.accounts=[{id:'a',name:'Banco',initial:10000},{id:'b',name:'Carteira',initial:1000}];state.transactions=[{id:'t',type:'expense',description:'Mercado',amount:2000,date:'2026-11-01',account:'a',destination:null,category:'Alimentação',status:'done'}];save=()=>render();render()", context);
+  element('#transactions').onclick({target:{dataset:{edit:'t'}}});
+  assert.equal(element('#txTitle').textContent, 'Editar lançamento');
+  assert.equal(element('#txForm [name=description]').value, 'Mercado');
+  assert.equal(element('#txForm [name=amount]').value, '20.00');
+  context.FormData = class { get(name) { return {type:'transfer',amount:'15.50',description:'Envio',date:'2026-11-02',account:'a',destination:'b',category:'',status:'done'}[name]; } };
+  element('#txForm').onsubmit({preventDefault(){},target:{reset(){}}});
+  assert.equal(vm.runInContext('state.transactions.length', context), 1, 'Editar não deve criar lançamento duplicado');
+  assert.equal(vm.runInContext('state.transactions[0].id', context), 't');
+  assert.equal(vm.runInContext('balance(state.accounts[0])', context), 8450);
+  assert.equal(vm.runInContext('balance(state.accounts[1])', context), 2550);
   await vm.runInContext('openSession(null)', context);
   assert.equal(element('#authScreen').hidden, false, 'Login deve reaparecer após sair');
   console.log('Visibilidade do login e da sessão verificada.');
